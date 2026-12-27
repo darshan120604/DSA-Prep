@@ -1,10 +1,10 @@
 ## 01. 🌟 C++ Solution || Easy Approach and Step by Step Explanation
 
-The problem can be found at the following link: [Question Link](https://www.geeksforgeeks.org/problems/original-array-from-prefix-sums/1)
+The problem can be found at the following link: [Question Link](https://www.geeksforgeeks.org/problems/lexicographically-largest-bitonic-sequence--104046/1)
 
 ### Problem Description
 
-**Task:** Given an array presum[] representing the prefix sums of an original array, reconstruct and return the original array.The prefix sum at index i represents the sum of all elements from index 0 to i in the original array.Examples:Input: presum[] = [5, 7, 10, 11, 18]Output: [5, 2, 3, 1, 7]Explanation: The given presum array [5, 7, 10, 11, 18] is sum of prefixes of [5, 2, 3, 1, 7] Prefix sum array for the output array can be validated as {5, 5+2, 5+2+3, 5+2+3+1, 5+2+3+1+7} = {5, 7, 10, 11, 18}Input: presum[] = [45, 57, 63, 78, 89, 97]Output: [45, 12, 6, 15, 11, 8]Explanation: The given presum array [45, 57, 63, 78, 89, 97] is sum of prefixes of [45, 12, 6, 15, 11, 8]. Prefix sum array for the output array can be validated as {45, 45+12, 45+12+6, 45+12+6+15, 45+12+6+15+11, 45+12+6+15+11+8} = [45, 57, 63, 78, 89, 97]
+**Task:** Given three integers n, l and r, construct the lexicographically largest bitonic sequence of length n such that every element lies within the range [l, r] (inclusive). A bitonic sequence is a sequence that first strictly increases and then strictly decreases, with exactly one peak element.Both the strictly increasing and strictly decreasing parts must contain at least two elements each, including the common peak element. If no such sequence can be constructed, return [-1].Examples:Input: n = 5, l = 3, r = 10Output: [9, 10, 9, 8, 7]Explanation: The sequence strictly increases from 9 to 10 and then strictly decreases from 10 to 7. It is the lexicographically largest valid bitonic sequence of length 5 within the given range.Input: n = 7, l = 2, r = 5Output: [2, 3, 4, 5, 4, 3, 2]Explanation: The sequence strictly increases from 2 to 5 and then strictly decreases from 5 to 2.Input: n = 6, l = 1, r = 3Output: [-1]Explanation: The maximum possible length of a bitonic sequence is 5. Therefore, constructing a sequence of length 6 is not possible.
 
 ### Time and Auxiliary Space Complexity
 
@@ -15,25 +15,48 @@ The problem can be found at the following link: [Question Link](https://www.geek
 
 #### Solution 1 (C++)
 
-- **Submitted:** 2026-12-21 07:09:58
+- **Submitted:** 2026-12-27 09:26:34
 - **Status:** Correct
 - **Marks:** 2
 
 ```cpp
 class Solution {
   public:
-    vector<int> decodeArray(vector<int> &presum) {
+    vector<int> bitonicArray(int n, int l, int r) {
         // code here
-        int sum = 0;
-        vector<int> ans;
-        for(int i = 0; i<presum.size(); i++){
-            ans.push_back(presum[i] - sum);
-            sum = presum[i];
+        if(n> ((r-l+1) * 2-1)) return {-1};
+        if(l == r)return {-1};
+        deque<int> q;
+        q.push_back(r);
+        q.push_front(r-1);
+        q.push_back(r-1);
+        int m = n;
+        int i = 2;
+        if(m-3>0){
+            while(m-3>0 && r-i>= l){
+                q.push_back(r-i);
+                i++;
+                m--;
+            }
+            i = 2;
+            while(m-3>0 && r-i>=l){
+                q.push_front(r-i);
+                i++;
+                m--;
+            }
         }
         
-        return ans;
+        vector<int> a;
+        while(q.size()){
+            a.push_back(q.front());
+            q.pop_front();
+        }
+        
+        return a;
+        
+        
     }
 };
 ```
 
-*Generated on: 21/12/2026, 10:20:16*
+*Generated on: 27/12/2026, 09:31:23*
